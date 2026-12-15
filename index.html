@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мистецтво Кави — Гід Бариста від Лізи</title>
+    <style>
+        :root {
+            --bg: #fdf8f5;
+            --surface: #ffffff;
+            --text: #2c1e16;
+            --muted: #6f584b;
+            --accent: #a65e2e;
+            --accent-hover: #874920;
+            --border: #eadcd3;
+            --shadow: 0 8px 24px rgba(44, 30, 22, 0.08);
+        }
+
+        body.dark-theme {
+            --bg: #18120e;
+            --surface: #241b15;
+            --text: #f5ebe4;
+            --muted: #b8a396;
+            --accent: #d4844a;
+            --accent-hover: #e5985e;
+            --border: #3a2c23;
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .theme-btn {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 0.55rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .theme-btn:hover {
+            background: var(--accent-hover);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4.5rem 5% 3.5rem;
+            background: linear-gradient(135deg, rgba(166, 94, 46, 0.12), rgba(212, 132, 74, 0.04));
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 0 auto 2rem;
+            color: var(--muted);
+            font-size: 1.1rem;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            text-decoration: none;
+            padding: 0.85rem 1.8rem;
+            border-radius: 12px;
+            font-weight: 700;
+            box-shadow: var(--shadow);
+        }
+
+        .cta-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3rem 5%;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.6rem;
+            box-shadow: var(--shadow);
+        }
+
+        .card-icon {
+            font-size: 2.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .interactive-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 2rem;
+            margin-bottom: 3.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .calc-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+
+        select, input[type="number"] {
+            padding: 0.7rem 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        .result-banner {
+            text-align: center;
+            padding: 1.2rem;
+            background: rgba(166, 94, 46, 0.1);
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .quiz-question {
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin-top: 0.6rem;
+        }
+
+        .quiz-btn {
+            background: var(--bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 0.6rem 1.1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .quiz-btn:hover {
+            border-color: var(--accent);
+        }
+
+        .quiz-btn.correct {
+            background: #2e7d32;
+            color: #fff;
+            border-color: #2e7d32;
+        }
+
+        .quiz-btn.wrong {
+            background: #c62828;
+            color: #fff;
+            border-color: #c62828;
+        }
+
+        .fact-box {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 2rem 5%;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">☕ BARISTA LAB</div>
+        <button class="theme-btn" id="themeToggle" onclick="toggleTheme()">🌙 Темна тема</button>
+    </header>
+
+    <section class="hero">
+        <h1>Мистецтво кави та секрети професії бариста</h1>
+        <p>Від вибору зерна та налаштування помелу до ідеального мікропінного молока для лате-арту. Дізнайся, як створюється ідеальна чашка кави.</p>
+        <a href="#calculator" class="cta-btn">Розрахувати рецепт кави</a>
+    </section>
+
+    <main class="container">
+        <h2>Ключові навички та інструменти бариста</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon">⚙️</div>
+                <h3>Налаштування помелу</h3>
+                <p>Бариста щодня калібрує кавомолку залежно від вологості повітря та свіжості обсмажування, щоб еспресо екстрагувався рівно за 25–30 секунд.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🌡️</div>
+                <h3>Робота з молоком</h3>
+                <p>Збивання молока в пітчері до температури 60–65 °C створює глянцеву текстуру без великих бульбашок для малювання візерунків (лате-арту).</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">⚖️</div>
+                <h3>Точність рецептури</h3>
+                <p>Використання ваг із таймером (Brew Ratio) дозволяє контролювати баланс кислотності, солодкості та гіркоти в кожній порції напою.</p>
+            </div>
+        </div>
+
+        <h2>Популярна кавова карта</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon">🥃</div>
+                <h3>Еспресо (Espresso)</h3>
+                <p>Концентрований напій об'ємом 30–35 мл із щільною золотистою пінкою крема. Основа для всіх класичних кавових напоїв.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🥛</div>
+                <h3>Флет Вайт (Flat White)</h3>
+                <p>Подвійний еспресо з тонким шаром оксамитового молока. Має яскраво виражений кавовий смак та м'яку текстуру.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">⏳</div>
+                <h3>Пуровер V60 (Filter)</h3>
+                <p>Альтернативний метод заварювання через паперовий фільтр, який максимально розкриває ягідні та квіткові ноти арабіки.</p>
+            </div>
+        </div>
+
+        <section class="interactive-box" id="calculator">
+            <h2>🧮 Калькулятор пропорцій бариста</h2>
+            <p style="text-align: center; color: var(--muted);">Обери метод заварювання та вагу меленої кави, щоб дізнатися точну кількість води:</p>
+            <div class="calc-controls">
+                <select id="brewMethod" onchange="calculateBrew()">
+                    <option value="2">Еспресо (пропорція 1:2)</option>
+                    <option value="16" selected>Пуровер V60 (пропорція 1:16)</option>
+                    <option value="15">Френч-прес (пропорція 1:15)</option>
+                </select>
+                <input type="number" id="coffeeGrams" value="18" min="5" max="100" oninput="calculateBrew()">
+            </div>
+            <div class="result-banner" id="brewResult">
+                Для 18 г кави потрібно 288 мл води (температура 93 °C).
+            </div>
+
+            <div class="fact-box">
+                <button class="theme-btn" onclick="showRandomFact()">🎲 Випадковий факт про каву</button>
+                <p id="coffeeFact" style="margin-top: 1rem; font-style: italic; color: var(--muted);">Натисни кнопку вище, щоб дізнатися цікавий факт!</p>
+            </div>
+        </section>
+
+        <section class="interactive-box">
+            <h2>🧠 Мінітест: перевір свої знання бариста</h2>
+            <div class="quiz-question">
+                <p><strong>1. Який сорт кавових зерен має більш м'який смак із фруктовою кислинкою та містить менше кофеїну?</strong></p>
+                <div class="quiz-options">
+                    <button class="quiz-btn" onclick="checkAnswer(this, true)">Арабіка</button>
+                    <button class="quiz-btn" onclick="checkAnswer(this, false)">Робуста</button>
+                    <button class="quiz-btn" onclick="checkAnswer(this, false)">Ліберіка</button>
+                </div>
+            </div>
+            <div class="quiz-question">
+                <p><strong>2. Як називається металевий глечик для збивання молока паровою трубкою кавомашини?</strong></p>
+                <div class="quiz-options">
+                    <button class="quiz-btn" onclick="checkAnswer(this, false)">Темпер</button>
+                    <button class="quiz-btn" onclick="checkAnswer(this, true)">Пітчер</button>
+                    <button class="quiz-btn" onclick="checkAnswer(this, false)">Холдер</button>
+                </div>
+            </div>
+            <div class="quiz-question">
+                <p><strong>3. Який ідеальний час екстракції класичного еспресо?</strong></p>
+                <div class="quiz-options">
+                    <button class="quiz-btn" onclick="checkAnswer(this, false)">10–12 секунд</button>
+                    <button class="quiz-btn" onclick="checkAnswer(this, true)">25–30 секунд</button>
+                    <button class="quiz-btn" onclick="checkAnswer(this, false)">60–75 секунд</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Створено: <strong>Ліза О., 10 клас, 2026</strong></p>
+        <p style="margin-top: 0.4rem;">Дізнатися більше про історію кави: <a href="https://uk.wikipedia.org/wiki/%D0%9A%D0%B0%D0%B2%D0%B0" target="_blank">Стаття у Вікіпедії</a></p>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('themeToggle');
+            body.classList.toggle('dark-theme');
+            btn.textContent = body.classList.contains('dark-theme') ? '☀️ Світла тема' : '🌙 Темна тема';
+        }
+
+        function calculateBrew() {
+            const ratio = Number(document.getElementById('brewMethod').value);
+            const grams = Number(document.getElementById('coffeeGrams').value) || 0;
+            const water = grams * ratio;
+            document.getElementById('brewResult').textContent =
+                `Для ${grams} г кави потрібно ${water} мл води (рекомендована температура 92–94 °C).`;
+        }
+
+        const facts = [
+            "Еспресо готується під тиском 9 бар — це приблизно в 4 рази більше, ніж тиск у шинах легкового автомобіля.",
+            "Кавове зерно насправді є кісточкою червоної або жовтої ягоди, яка росте на кавовому дереві.",
+            "Світле обсмажування зберігає більше природної кислотності та кофеїну, ніж темне.",
+            "Слово «бариста» в перекладі з італійської означає «людина, яка працює за барною стійкою»."
+        ];
+
+        function showRandomFact() {
+            const randomIndex = Math.floor(Math.random() * facts.length);
+            document.getElementById('coffeeFact').textContent = facts[randomIndex];
+        }
+
+        function checkAnswer(button, isCorrect) {
+            const parent = button.parentElement;
+            const buttons = parent.querySelectorAll('.quiz-btn');
+            buttons.forEach(btn => btn.classList.remove('correct', 'wrong'));
+            button.classList.add(isCorrect ? 'correct' : 'wrong');
+        }
+    </script>
+</body>
+</html>
